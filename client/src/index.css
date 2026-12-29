@@ -1,1 +1,136 @@
 @import "tailwindcss";
+
+@theme {
+  --color-paper: #eef1f5;
+  --color-surface: #f9fafc;
+  --color-ink: #101a28;
+  --color-muted: #5b6878;
+  --color-line: #d5dce6;
+  --color-cobalt: #1b4fd8;
+  --color-cobalt-dark: #143ea8;
+  --color-vermilion: #d9482b;
+  --color-amber: #b7791f;
+  --color-pine: #147a5b;
+  --color-highlight: #ffe9a8;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: #c7d5ff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 2px;
+  }
+
+  button,
+  select,
+  input,
+  textarea {
+    font: inherit;
+  }
+}
+
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 26, 40, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 26, 40, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@utility blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@utility panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+}
+
+@utility hard-shadow {
+  box-shadow: 4px 4px 0 rgba(16, 26, 40, 0.12);
+}
+
+/* Monaco gutter decorations for anchored review threads */
+.thread-line-open {
+  background: rgba(183, 121, 31, 0.09);
+}
+
+.thread-line-needs-change {
+  background: rgba(217, 72, 43, 0.09);
+}
+
+.thread-line-resolved {
+  background: rgba(20, 122, 91, 0.09);
+}
+
+.thread-line-gutter-open {
+  border-left: 3px solid var(--color-amber);
+  margin-left: 4px;
+}
+
+.thread-line-gutter-needs-change {
+  border-left: 3px solid var(--color-vermilion);
+  margin-left: 4px;
+}
+
+.thread-line-gutter-resolved {
+  border-left: 3px solid var(--color-pine);
+  margin-left: 4px;
+}
+
+/* Monaco line highlight for the active review thread */
+.review-line-highlight {
+  background: rgba(27, 79, 216, 0.12) !important;
+}
+
+.review-line-gutter {
+  border-left: 3px solid var(--color-cobalt);
+  margin-left: 4px;
+}
+
+/* Thin scrollbars inside inspector panes */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

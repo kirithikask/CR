@@ -14,10 +14,12 @@ const threadSchema = new mongoose.Schema(
     startLine: { type: Number, required: true },
     endLine: { type: Number, required: true },
     pane: { type: String, enum: ['base', 'modified'], default: 'modified' },
+    snippet: { type: String, default: '' },
+    outdated: { type: Boolean, default: false },
     status: { type: String, enum: ['OPEN', 'NEEDS_CHANGE', 'RESOLVED'], default: 'OPEN' },
     comments: { type: [commentSchema], default: [] },
   },
-  { _id: true }
+  { _id: true, timestamps: true }
 );
 
 const sessionSchema = new mongoose.Schema(

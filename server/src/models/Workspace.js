@@ -15,6 +15,7 @@ const workspaceSchema = new mongoose.Schema(
     members: { type: [memberSchema], default: [] },
     dailyTokenLimit: { type: Number, default: 50000 },
     tokensUsedToday: { type: Number, default: 0 },
+    tokensResetAt: { type: Date, default: Date.now },
   },
   { timestamps: true }
 );

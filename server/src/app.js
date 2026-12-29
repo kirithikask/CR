@@ -21,6 +21,7 @@ app.use(
 app.use(morgan('dev'));
 app.use(express.json());
 
+app.use('/api/health', healthRouter);
 app.use('/api/auth', authRouter);
 app.use('/api', sessionsRouter);
 app.use('/api/workspaces', workspacesRouter);

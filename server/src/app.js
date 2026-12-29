@@ -3,7 +3,8 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import healthRouter from './routes/health.js';
-import authRouter from './routes/auth.js';
+import workspacesRouter from './routes/workspaces.js';
+import sessionsRouter from './routes/sessions.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -19,7 +20,8 @@ app.use(morgan('dev'));
 app.use(express.json());
 
 app.use('/api/health', healthRouter);
-app.use('/api/auth', authRouter);
+app.use('/api/workspaces', workspacesRouter);
+app.use('/api', sessionsRouter);
 
 app.use(notFound);
 app.use(errorHandler);

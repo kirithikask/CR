@@ -7,5 +7,15 @@ export default function Login({ onLogin }) {
     const data = await res.json();
     if (data.token) onLogin(data.token);
   }
-  return <form onSubmit={submit} className="p-6 space-y-2"><input value={email} onChange={e=>setEmail(e.target.value)} placeholder="email" className="border p-2 w-full" /><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="password" className="border p-2 w-full" /><button className="bg-indigo-600 text-white p-2 w-full">Login</button></form>;
+  return (
+    <form onSubmit={submit} className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900">
+      <div className="w-full max-w-md bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl">
+        <h1 className="text-3xl font-bold text-white mb-6">Welcome back</h1>
+        <input value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email" className="w-full mb-3 px-4 py-3 rounded-lg bg-white/10 text-white placeholder-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Password" className="w-full mb-4 px-4 py-3 rounded-lg bg-white/10 text-white placeholder-slate-400 border border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button className="w-full py-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition">Sign in</button>
+        <a href="/register" className="block text-center text-slate-400 mt-4 text-sm">Create account</a>
+      </div>
+    </form>
+  );
 }

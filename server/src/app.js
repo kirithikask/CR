@@ -4,7 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import healthRouter from './routes/health.js';
 import workspacesRouter from './routes/workspaces.js';
-import sessionsRouter from './routes/sessions.js';
+import aiRouter from './routes/ai.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -21,7 +21,7 @@ app.use(express.json());
 
 app.use('/api/health', healthRouter);
 app.use('/api/workspaces', workspacesRouter);
-app.use('/api', sessionsRouter);
+app.use('/api', aiRouter);
 
 app.use(notFound);
 app.use(errorHandler);

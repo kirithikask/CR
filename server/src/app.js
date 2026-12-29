@@ -5,7 +5,8 @@ import morgan from 'morgan';
 import healthRouter from './routes/health.js';
 import workspacesRouter from './routes/workspaces.js';
 import aiRouter from './routes/ai.js';
-import { notFound, errorHandler } from './middleware/errorHandler.js';
+import authRouter from './routes/auth.js';
+import sessionsRouter from './routes/sessions.js';
 
 const app = express();
 
@@ -19,7 +20,8 @@ app.use(
 app.use(morgan('dev'));
 app.use(express.json());
 
-app.use('/api/health', healthRouter);
+app.use('/api/auth', authRouter);
+app.use('/api', sessionsRouter);
 app.use('/api/workspaces', workspacesRouter);
 app.use('/api', aiRouter);
 

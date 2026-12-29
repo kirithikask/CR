@@ -7,6 +7,7 @@ import workspacesRouter from './routes/workspaces.js';
 import aiRouter from './routes/ai.js';
 import authRouter from './routes/auth.js';
 import sessionsRouter from './routes/sessions.js';
+import { notFound, errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 
